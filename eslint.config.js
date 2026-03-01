@@ -1,10 +1,26 @@
-import antfu from "@antfu/eslint-config";
+import js from '@eslint/js';
+import globals from 'globals';
+import eslintConfigPrettier from 'eslint-config-prettier';
 
-export default antfu({
-    stylistic: true,
+export default [
+  {
+    ignores: ['dist/', 'node_modules'],
+  },
 
-    rules: {
-        "no-console": "warn",
-        "no-unused-vars": "warn",
+  js.configs.recommended,
+
+  {
+    files: ['**/*.{js, mjs, cjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
     },
-});
+    rules: {
+      'no-unused-vars': 'warn',
+      'no-undef': 'warn',
+    },
+  },
+  eslintConfigPrettier,
+];
